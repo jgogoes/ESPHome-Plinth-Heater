@@ -1,8 +1,8 @@
-# 🌡️ Quiet Plinth Heater for Heat Pumps: ESPHome + Home Assistant
+# Quiet Plinth Heater for Heat Pumps: ESPHome + Home Assistant
 
 Convert a noisy hydronic plinth heater made for gas or oil boilers into a **quiet, speed controlled heater for low temperature systems** such as heat pumps. An ESPHome controller runs the fans and the thermostat on its own, and Home Assistant gives you control, monitoring and automations.
 
-## 🎯 Why
+## Why
 
 Stock hydronic plinth heaters are designed for boiler flow temperatures:
 
@@ -31,7 +31,7 @@ The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth he
 >
 > The v2 config ([`kitchen-plinth-heater.yaml`](kitchen-plinth-heater.yaml), ESP32-S3) is also untested, and it does not have the Mode select or hysteresis yet.
 
-## ✨ Features (v1, tested)
+## Features (v1, tested)
 
 - **Mode select** in Home Assistant:
   - **Switch**: the physical O / I / II switch decides (Off / Auto / Boost). Normal use
@@ -68,7 +68,7 @@ The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth he
 - ESP32-S3-MINI-1, feed and return sensors, RPM for all 3 fans, fan fault alarm, one 12 V input, USB-C
 - Design files in [`pcb/`](pcb/), details in [hardware.md](hardware.md)
 
-## 🏠 Home Assistant
+## Home Assistant
 
 Home Assistant finds the controller through the ESPHome integration. Enter the API key from your `secrets.yaml` when you add it. The controller still works with no Home Assistant.
 
@@ -94,7 +94,7 @@ The fan itself is internal, so Home Assistant cannot go around the mode logic. C
 
 [`home-assistant/night-fan-boost.yaml`](home-assistant/night-fan-boost.yaml) runs the fans faster overnight (from 00:30), when the noise does not matter, and goes back to the day speed at 06:30. If you change the speed by hand overnight, it leaves your change alone in the morning. It needs two Number helpers: `input_number.plinth_heater_day_speed` and `input_number.plinth_heater_night_speed`.
 
-## 📁 Repository structure
+## Repository structure
 
 ```
 /
@@ -111,15 +111,15 @@ The fan itself is internal, so Home Assistant cannot go around the mode logic. C
     └── kitchen-plinth-heater-d1mini.yaml   # v1 config (D1 Mini), TESTED, in daily use
 ```
 
-## 🚀 Quick start
+## Quick start
 
 1. Print the shroud (see [`3d-print/`](3d-print/)) and fit 3 x 80 mm PWM fans
 2. Build the v1 controller on a Wemos D1 Mini (wiring above). The custom PCB in [`pcb/`](pcb/) is untested
 3. Copy `secrets.example.yaml` to `secrets.yaml` and fill it in
 4. Flash [`legacy/kitchen-plinth-heater-d1mini.yaml`](legacy/kitchen-plinth-heater-d1mini.yaml) over USB
-5. Add the device in Home Assistant (ESPHome integration), then set Mode, Set Temp, Hysteresis and Set Speed. See [Home Assistant](#-home-assistant)
+5. Add the device in Home Assistant (ESPHome integration), then set Mode, Set Temp, Hysteresis and Set Speed. See [Home Assistant](#home-assistant)
 
-## 🔗 Credits
+## Credits
 
 v1 hardware was based on [3ative's PWM Fan Controller](https://github.com/3ative/PWM-Fan-controller).
 

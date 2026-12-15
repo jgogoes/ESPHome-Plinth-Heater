@@ -1,4 +1,4 @@
-# 🖨️ 3D printed fan shroud
+# 3D printed fan shroud
 
 This shroud replaces the stock fan and sheet metal shroud in a **Thermix KPH 2400 Classic** hydronic plinth heater. It holds **3 x 80 mm PWM PC fans** behind the heat exchanger, so the heater is much quieter.
 
