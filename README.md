@@ -1,10 +1,26 @@
 # 🌡️ Kitchen Plinth Heater: ESPHome Controller
 
-An ESPHome controller for a kitchen plinth heater. It pushes warm air through the plinth heat exchanger with three quiet PWM fans when the heat pump or UFH flow reaches a set temperature.
+Convert a noisy hydronic plinth heater made for gas or oil boilers into a **quiet, speed controlled heater for low temperature systems** such as heat pumps.
 
-Works standalone. Home Assistant adds remote control and monitoring.
+## 🎯 Why
 
-The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth heater (rated 2350 W / 8020 BTU/h on High in the Thermix manual). The stock fan, shroud and control board are removed. A **3D printed shroud** holds 3 x 80 mm PWM PC fans (Arctic P8). Print files are in [`3d-print/`](3d-print/).
+Stock hydronic plinth heaters are designed for boiler flow temperatures:
+
+- **Noisy fan**: a mains AC fan with fixed speeds (High / Low)
+- **Fixed water temperature switch**: the fan only starts when the water is hot (about 45 °C on this unit). A heat pump often runs below that, so the fan does not start, or it cycles on and off
+- **No remote control** and no feedback
+
+This project replaces all of that:
+
+| Stock | Converted |
+|-------|-----------|
+| AC fan, fixed speeds | 3 x 80 mm 12 V DC PWM PC fans, speed 1 to 100 % |
+| Fixed water temperature switch | Adjustable set temperature, 20 to 50 °C |
+| One sensor inside the unit | Feed and return DS18B20 sensors. Pick which one controls the fans. Delta T reported |
+| No feedback | RPM for each fan, fan fault alarm |
+| Local switch only | Home Assistant control and automations (speed, manual mode, child mode). Still works with no Home Assistant |
+
+The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth heater (rated 2350 W / 8020 BTU/h on High in the Thermix manual). The stock fan, shroud and control board are removed. A **3D printed shroud** holds the 3 fans behind the heat exchanger. Print files are in [`3d-print/`](3d-print/).
 
 ![Shroud in the heater chassis](3d-print/photos/shroud-in-chassis-rear.jpg)
 
