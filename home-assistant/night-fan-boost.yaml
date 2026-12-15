@@ -1,0 +1,88 @@
+# Night fan boost: run the plinth heater fans faster overnight, when the
+# noise does not matter, and go back to the day speed in the morning.
+# Needs two Number helpers (Settings > Devices & services > Helpers):
+#   input_number.plinth_heater_day_speed    (0 to 100, %)
+#   input_number.plinth_heater_night_speed  (0 to 100, %)
+# Paste into a new automation in YAML mode. Change the times to suit.
+alias: 'Plinth Heater: Night Fan Boost'
+description: 00:30 saves the current fan speed into input_number.plinth_heater_day_speed (unless it already equals the night speed) and sets the fan to input_number.plinth_heater_night_speed. 06:30 restores the saved day speed, but only if the fan is still at the night speed (a manual change overnight is left alone). On HA start it applies whichever period it is now. Waits up to 10 min for the ESPHome device to be available.
+triggers:
+- at: 00:30:00
+  id: night
+  trigger: time
+- at: 06:30:00
+  id: morning
+  trigger: time
+- event: start
+  id: start
+  trigger: homeassistant
+conditions: []
+actions:
+- alias: Wait for the plinth controller to be online
+  continue_on_timeout: false
+  timeout: 00:10:00
+  wait_template: '{{ states(''number.kitchen_plinth_heater_plinth_heater_set_speed'') not in [''unavailable'', ''unknown''] }}'
+- choose:
+  - alias: 'Night: save day speed, boost'
+    conditions:
+    - condition: or
+      conditions:
+      - condition: trigger
+        id: night
+      - condition: and
+        conditions:
+        - condition: trigger
+          id: start
+        - after: 00:30:00
+          before: 06:30:00
+          condition: time
+    sequence:
+    - if:
+      - condition: or
+        conditions:
+        - below: input_number.plinth_heater_night_speed
+          condition: numeric_state
+          entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+        - above: input_number.plinth_heater_night_speed
+          condition: numeric_state
+          entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+      then:
+      - action: input_number.set_value
+        alias: Remember the daytime speed
+        data:
+          value: '{{ states(''number.kitchen_plinth_heater_plinth_heater_set_speed'') | float }}'
+        target:
+          entity_id: input_number.plinth_heater_day_speed
+    - action: number.set_value
+      data:
+        value: '{{ states(''input_number.plinth_heater_night_speed'') | float }}'
+      target:
+        entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+  - alias: 'Morning: restore day speed if still at night speed'
+    conditions:
+    - condition: or
+      conditions:
+      - condition: trigger
+        id: morning
+      - condition: and
+        conditions:
+        - condition: trigger
+          id: start
+        - after: 06:30:00
+          before: 00:30:00
+          condition: time
+    - condition: not
+      conditions:
+      - below: input_number.plinth_heater_night_speed
+        condition: numeric_state
+        entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+      - above: input_number.plinth_heater_night_speed
+        condition: numeric_state
+        entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+    sequence:
+    - action: number.set_value
+      data:
+        value: '{{ states(''input_number.plinth_heater_day_speed'') | float }}'
+      target:
+        entity_id: number.kitchen_plinth_heater_plinth_heater_set_speed
+mode: queued

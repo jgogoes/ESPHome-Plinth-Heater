@@ -1,4 +1,4 @@
-# ⚙️ ESPHome Configuration (v2)
+# ESPHome Configuration (v2)
 
 The full YAML is in `kitchen-plinth-heater.yaml`. It is for the v2 PCB (ESP32-S3). The v1 D1 Mini config is in `legacy/`.
 

@@ -1,4 +1,4 @@
-# 🔧 Hardware (v2 custom PCB)
+# Hardware (v2 custom PCB)
 
 > [!WARNING]
 > **This PCB is untested and still in design.** It passes DRC in KiCad, but no board has been made or powered up. Until it is tested, use the v1 build (Wemos D1 Mini on perfboard) with [`legacy/kitchen-plinth-heater-d1mini.yaml`](legacy/kitchen-plinth-heater-d1mini.yaml). See the main [README](README.md).
@@ -119,7 +119,7 @@ Full list with designators: [`pcb/jlcpcb/BOM-JLCPCB.csv`](pcb/jlcpcb/BOM-JLCPCB.
 - **All plugs enter from the bottom edge** (fans, sensors, switch). 12 V terminal and USB-C are on the top edge
 - **No mounting holes**, to keep it small. Mount it in a 3D printed holder or with double sided foam tape
 
-## ⚠️ Check before you order
+## Check before you order
 
 - **Footprint for U3**: the KiCad 7 library links its `ESP32-S3-MINI-1` symbol to the `RF_Module:ESP32-S2-MINI-1` footprint (the footprint description cites the S3-MINI-1 datasheet). Compare it with the land pattern in the [ESP32-S3-MINI-1 datasheet](https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf) before you order
 - **The board is untested.** It is routed and DRC clean, but no board has been built. See [`pcb/README.md`](pcb/README.md)
