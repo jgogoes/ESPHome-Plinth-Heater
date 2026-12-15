@@ -284,6 +284,7 @@ binary_sensor:
   # PINS SWAPPED: Auto is now D5, Boost is now D4.
   # Swap the two switch wires at the board to match.
   # D4 (GPIO2) must be HIGH at boot: do not power on with Boost selected.
+  # Better: use D1 (GPIO5) for Boost. It has no boot function and is free here.
   - platform: gpio
     pin:
       number: D5

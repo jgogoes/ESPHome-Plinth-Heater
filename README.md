@@ -58,6 +58,11 @@ The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth he
 | D6 | DS18B20 1-Wire |
 | D7 | Fan tach (2 pulses per rev) |
 
+> [!NOTE]
+> **If I built it again, I would not use D4 for the Boost switch.** D4 is GPIO2, a boot strapping pin: the ESP8266 does not boot if GPIO2 is LOW at power on or reset. So if the switch is at Boost (II) during a power cut, the controller does not start again until you move the switch.
+>
+> Use **D1 (GPIO5)** instead. It has no boot function and is free in this config. Change `pin: D4` to `pin: D1` under `sw_boost` and move the wire. See the [ESPHome ESP8266 pin table](https://esphome.io/components/esp8266/) and the [Random Nerd Tutorials ESP8266 pinout](https://randomnerdtutorials.com/esp8266-pinout-reference-gpios/).
+
 ## v2 (custom PCB, untested)
 
 - ESP32-S3-MINI-1, feed and return sensors, RPM for all 3 fans, fan fault alarm, one 12 V input, USB-C
