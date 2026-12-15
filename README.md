@@ -15,10 +15,10 @@ This project replaces all of that:
 | Stock | Converted |
 |-------|-----------|
 | AC fan, fixed speeds | 3 x 80 mm 12 V DC PWM PC fans, speed 1 to 100 % |
-| Fixed water temperature switch | Adjustable set temperature, 20 to 50 °C |
-| One sensor inside the unit | Feed and return DS18B20 sensors. Pick which one controls the fans. Delta T reported |
-| No feedback | RPM for each fan, fan fault alarm |
-| Local switch only | Home Assistant control and automations (speed, manual mode, child mode). Still works with no Home Assistant |
+| Fixed water temperature switch | Adjustable set temperature, 20 to 50 °C, with adjustable hysteresis, 0.5 to 10 °C (v1 config) |
+| One sensor inside the unit | DS18B20 on the pipework (v1: one sensor. v2: feed and return, Delta T) |
+| No feedback | Fan RPM, fan running state, status text |
+| Local switch only | Home Assistant control and automations: mode, speed, set temperature, child lock. Still works with no Home Assistant |
 
 The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth heater (rated 2350 W / 8020 BTU/h on High in the Thermix manual). The stock fan, shroud and control board are removed. A **3D printed shroud** holds the 3 fans behind the heat exchanger. Print files are in [`3d-print/`](3d-print/).
 
@@ -27,26 +27,48 @@ The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth he
 > [!WARNING]
 > **The custom PCB (v2) is untested and still in design.** No board has been ordered, built or powered up yet. Do not order it expecting a working board.
 >
-> **For now, build the controller on an ESP32 board** (for example an ESP32-S3-DevKitC-1 on perfboard, the same way as v1). The YAML already targets `esp32-s3-devkitc-1`, so the same config runs on a DevKitC-1 with the GPIOs in [pins.md](pins.md). You need the same external parts as the PCB: open drain MOSFET for PWM, a fan power switch, tach and 1-Wire pull-ups. See [hardware.md](hardware.md).
+> **For now, build the controller on a dev board.** The tested config is **v1: a Wemos D1 Mini on perfboard**, in daily use: [`legacy/kitchen-plinth-heater-d1mini.yaml`](legacy/kitchen-plinth-heater-d1mini.yaml).
+>
+> The v2 config ([`kitchen-plinth-heater.yaml`](kitchen-plinth-heater.yaml), ESP32-S3) is also untested, and it does not have the Mode select or hysteresis yet.
 
-**v1** (Wemos D1 Mini on perfboard) is kept in [`legacy/`](legacy/). It works, but it is ESP8266 and only reads one fan tach.
+## ✨ Features (v1, tested)
 
-## ✨ Features
+- **Mode select** in Home Assistant:
+  - **Switch**: the physical O / I / II switch decides (Off / Auto / Boost). Normal use
+  - **Auto**: thermostat, switch ignored
+  - **Boost**: 100 %, switch ignored. Goes back to Auto after a reboot
+  - **Manual**: fixed Set Speed, switch ignored
+  - **Disabled**: always off, nothing turns the fan on
+- **Thermostat with hysteresis**: fan on at Set Temp, off at Set Temp minus Hysteresis. Stops short on/off cycles when the flow temperature sits near the set point, which is common with heat pumps
+- **Child lock**: the physical switch is ignored. In Switch mode the heater runs as Auto
+- **Status** text sensor (for example `Auto: heating (switch)`, `Off: child lock`) and a **Fan Running** sensor
+- **Fan RPM** from the tach, reads 0 within 5 s if the fan stops
+- 25 kHz PWM and a separate fan power switch, so the fans get no power when off
+- No temperature reading in Auto: fan off, and a warning in the log
+- All logic runs on the ESP, so it works with Home Assistant down. Mode, set points and child lock are kept after a power cut
 
-- 🌡️ **Feed and return sensors**: two DS18B20s. Pick which one drives the fans. Delta T reported
-- 💨 **3 right-angle 4-pin fan headers**, PWM to the Intel 4-wire spec (25 kHz). All plugs go in from one edge
-- 📊 **RPM for every fan** plus a **Fan Fault** alarm if any fan stalls
-- 🔌 **One 12 V input**, on-board 3.3 V regulator, high side fan power switch
-- 🔁 **USB-C** for flashing and logs
-- Auto / Boost / Off physical switch, Child Mode, Manual Mode (same as v1)
-- All logic runs on the ESP, so it survives HA outages. Settings restored after power cuts
+### v1 wiring (Wemos D1 Mini)
+
+| Pin | Use |
+|-----|-----|
+| D2 | Fan power switch (MOSFET) |
+| D3 | Fan PWM, 25 kHz (direct, not inverted) |
+| D4 | Switch position II (Boost), to GND. Must be HIGH at boot: do not power on with the switch at Boost |
+| D5 | Switch position I (Auto), to GND |
+| D6 | DS18B20 1-Wire |
+| D7 | Fan tach (2 pulses per rev) |
+
+## v2 (custom PCB, untested)
+
+- ESP32-S3-MINI-1, feed and return sensors, RPM for all 3 fans, fan fault alarm, one 12 V input, USB-C
+- Design files in [`pcb/`](pcb/), details in [hardware.md](hardware.md)
 
 ## 📁 Repository structure
 
 ```
 /
 ├── README.md
-├── kitchen-plinth-heater.yaml   # ESPHome config, v2 PCB (ESP32-S3)
+├── kitchen-plinth-heater.yaml   # ESPHome config, v2 PCB (ESP32-S3), UNTESTED
 ├── secrets.example.yaml         # copy to secrets.yaml
 ├── hardware.md                  # connectors, BOM, design notes, pre-order checks
 ├── pins.md                      # GPIO map
@@ -54,16 +76,16 @@ The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth he
 ├── pcb/                         # KiCad project, BOM, CPL, generator scripts (UNTESTED)
 ├── 3d-print/                    # Fan shroud: Orca 3MF, STLs, photos, print settings
 └── legacy/
-    └── kitchen-plinth-heater-d1mini.yaml   # v1 config
+    └── kitchen-plinth-heater-d1mini.yaml   # v1 config (D1 Mini), TESTED, in daily use
 ```
 
 ## 🚀 Quick start
 
 1. Print the shroud (see [`3d-print/`](3d-print/)) and fit 3 x 80 mm PWM fans
-2. Build the controller on an ESP32-S3 dev board (recommended for now). The custom PCB in [`pcb/`](pcb/) is untested
+2. Build the v1 controller on a Wemos D1 Mini (wiring above). The custom PCB in [`pcb/`](pcb/) is untested
 3. Copy `secrets.example.yaml` to `secrets.yaml` and fill it in
-4. Flash over USB, read the two sensor addresses from the log, put them in the YAML, reflash
-5. Wire up per [hardware.md](hardware.md)
+4. Flash [`legacy/kitchen-plinth-heater-d1mini.yaml`](legacy/kitchen-plinth-heater-d1mini.yaml) over USB
+5. In Home Assistant, set Mode, Set Temp, Hysteresis and Set Speed
 
 ## 🔗 Credits
 
@@ -77,4 +99,4 @@ v1 hardware was based on [3ative's PWM Fan Controller](https://github.com/3ative
 - [TPS62933 datasheet](https://www.ti.com/lit/ds/symlink/tps62933.pdf)
 - [Arctic P8 PWM PST CO spec sheet](https://www.arctic.de/media/ea/16/36/1697784959/Spec_Sheet_P8_PWM_PST_CO_EN.pdf)
 - [DS18B20 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf)
-- [ESPHome dallas_temp](https://esphome.io/components/sensor/dallas_temp.html), [pulse_counter](https://esphome.io/components/sensor/pulse_counter.html), [OTA](https://esphome.io/components/ota/esphome/)
+- [ESPHome dallas_temp](https://esphome.io/components/sensor/dallas_temp.html), [pulse_meter](https://esphome.io/components/sensor/pulse_meter.html), [template select](https://esphome.io/components/select/template.html), [pulse_counter](https://esphome.io/components/sensor/pulse_counter.html), [OTA](https://esphome.io/components/ota/esphome/)

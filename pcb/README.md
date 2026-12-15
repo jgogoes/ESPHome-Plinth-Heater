@@ -1,7 +1,7 @@
 # PCB (KiCad 7)
 
 > [!WARNING]
-> **Untested, still in design.** Nothing here has been ordered, built or powered up. Use an ESP32-S3 dev board for now (see the main [README](../README.md)).
+> **Untested, still in design.** Nothing here has been ordered, built or powered up. Use the v1 D1 Mini build for now (see the main [README](../README.md)).
 
 | File | What it is |
 |------|------------|

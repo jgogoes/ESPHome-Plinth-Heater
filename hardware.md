@@ -1,7 +1,7 @@
 # 🔧 Hardware (v2 custom PCB)
 
 > [!WARNING]
-> **This PCB is untested and still in design.** It passes DRC in KiCad, but no board has been made or powered up. Until it is tested, build the controller on an ESP32-S3 dev board (for example ESP32-S3-DevKitC-1) with the same GPIOs ([pins.md](pins.md)) and the same circuit blocks shown below.
+> **This PCB is untested and still in design.** It passes DRC in KiCad, but no board has been made or powered up. Until it is tested, use the v1 build (Wemos D1 Mini on perfboard) with [`legacy/kitchen-plinth-heater-d1mini.yaml`](legacy/kitchen-plinth-heater-d1mini.yaml). See the main [README](README.md).
 
 The v2 controller is a custom 2-layer PCB, 100 x 35 mm, built around an **ESP32-S3-MINI-1-N8**. Design files are in [`pcb/`](pcb/). The v1 perfboard build (Wemos D1 Mini) is kept in [`legacy/`](legacy/).
 
