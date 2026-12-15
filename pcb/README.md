@@ -1,5 +1,8 @@
 # PCB (KiCad 7)
 
+> [!WARNING]
+> **Untested, still in design.** Nothing here has been ordered, built or powered up. Use an ESP32-S3 dev board for now (see the main [README](../README.md)).
+
 | File | What it is |
 |------|------------|
 | `plinth-heater.kicad_pro` | KiCad project |
@@ -37,6 +40,7 @@ Use the Python that comes with KiCad 7 (it has the `pcbnew` module). `gen_pcb.py
 - [x] Silkscreen labels: FAN1-3 with P/T/+/G pin legend, TEMP1/TEMP2/SWITCH with pin legend, +12V/GND, BOOT/RESET, board name on the back (`tools/silk_plan.py`, `tools/apply_k10.py`)
 - [x] Final DRC in KiCad 10: 0 violations, 0 unconnected
 - [ ] Gerbers
+- [ ] First boards built and tested
 
 ### Routing
 

@@ -1,5 +1,8 @@
 # 🔧 Hardware (v2 custom PCB)
 
+> [!WARNING]
+> **This PCB is untested and still in design.** It passes DRC in KiCad, but no board has been made or powered up. Until it is tested, build the controller on an ESP32-S3 dev board (for example ESP32-S3-DevKitC-1) with the same GPIOs ([pins.md](pins.md)) and the same circuit blocks shown below.
+
 The v2 controller is a custom 2-layer PCB, 100 x 35 mm, built around an **ESP32-S3-MINI-1-N8**. Design files are in [`pcb/`](pcb/). The v1 perfboard build (Wemos D1 Mini) is kept in [`legacy/`](legacy/).
 
 ## What changed from v1
@@ -119,7 +122,7 @@ Full list with designators: [`pcb/jlcpcb/BOM-JLCPCB.csv`](pcb/jlcpcb/BOM-JLCPCB.
 ## ⚠️ Check before you order
 
 - **Footprint for U3**: the KiCad 7 library links its `ESP32-S3-MINI-1` symbol to the `RF_Module:ESP32-S2-MINI-1` footprint (the footprint description cites the S3-MINI-1 datasheet). Compare it with the land pattern in the [ESP32-S3-MINI-1 datasheet](https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf) before you order
-- **The board is placed but not routed yet.** See [`pcb/README.md`](pcb/README.md)
+- **The board is untested.** It is routed and DRC clean, but no board has been built. See [`pcb/README.md`](pcb/README.md)
 - **JLCPCB rotations**: check the placement preview on the order page. Some parts need a rotation correction
 - **Stock and price**: not checked. Check each LCSC number when you order
 - **AO3407A / AO3400A pinout** (1 G, 2 S, 3 D) matches the KiCad symbols used. Confirm against the datasheet of the exact brand JLCPCB supplies
