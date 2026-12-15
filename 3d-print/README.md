@@ -60,6 +60,7 @@ The two halves join without screws: dovetails in the roof and sliding T-keys in 
 | | |
 |---|---|
 | ![Front, heat exchanger in the shroud](photos/shroud-front-heat-exchanger.jpg) | ![Side, pipework end](photos/shroud-side-pipework.jpg) |
+| ![3 fans fitted, controller wired](photos/shroud-fans-fitted.jpg) | |
 
 ## Known open point
 

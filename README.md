@@ -22,7 +22,7 @@ This project replaces all of that:
 
 The heater is a **heavily modified Thermix KPH 2400 Classic** hydronic plinth heater (rated 2350 W / 8020 BTU/h on High in the Thermix manual). The stock fan, shroud and control board are removed. A **3D printed shroud** holds the 3 fans behind the heat exchanger. Print files are in [`3d-print/`](3d-print/).
 
-![Shroud in the heater chassis](3d-print/photos/shroud-in-chassis-rear.jpg)
+![Finished build: 3 x 80 mm fans on the printed shroud, controller wired](3d-print/photos/shroud-fans-fitted.jpg)
 
 > [!WARNING]
 > **The custom PCB (v2) is untested and still in design.** No board has been ordered, built or powered up yet. Do not order it expecting a working board.
